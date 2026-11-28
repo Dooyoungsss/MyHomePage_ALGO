@@ -1,0 +1,103 @@
+/* 모든 요소의 기본 여백과 크기 계산 방법을 지정합니다. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 전체 화면의 배경과 글씨 모양을 정합니다. */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  color: #1d1d1f;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(181, 207, 255, 0.38), transparent 34%),
+    linear-gradient(135deg, #fbfbfd 0%, #f5f5f7 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+}
+
+/* 주요 내용을 화면 가운데에 크게 배치합니다. */
+.hero {
+  width: min(860px, 100%);
+  text-align: center;
+}
+
+/* 작은 안내 글의 크기와 색상을 지정합니다. */
+.eyebrow {
+  margin-bottom: 18px;
+  color: #0066cc;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* 큰 제목의 크기와 두께를 지정합니다. */
+h1 {
+  margin-bottom: 26px;
+  font-size: clamp(48px, 8vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+/* 소개 글을 크고 읽기 쉽게 표시합니다. */
+.description {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  color: #424245;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.55;
+}
+
+/* AI 체험 버튼의 모양을 정합니다. */
+#fun-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 32px;
+  color: #fff;
+  background: linear-gradient(180deg, #0077ed, #0066cc);
+  box-shadow: 0 12px 24px rgba(0, 102, 204, 0.18);
+  cursor: pointer;
+  font-size: clamp(20px, 2.4vw, 25px);
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* 마우스를 올리면 버튼이 살짝 커지고 그림자가 더 생깁니다. */
+#fun-button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(180deg, #1683f3, #0071e3);
+  box-shadow: 0 16px 30px rgba(0, 102, 204, 0.28);
+}
+
+/* 키보드로 버튼을 선택했을 때도 보이는 테두리를 만듭니다. */
+#fun-button:focus-visible {
+  outline: 4px solid rgba(0, 102, 204, 0.25);
+  outline-offset: 5px;
+}
+
+/* 버튼을 누른 뒤 나타나는 메시지의 스타일입니다. */
+.message {
+  min-height: 44px;
+  margin-top: 28px;
+  color: #0066cc;
+  font-size: clamp(21px, 2.8vw, 28px);
+  font-weight: 700;
+}
+
+/* 작은 휴대전화 화면에서는 여백과 글씨 크기를 조금 줄입니다. */
+@media (max-width: 600px) {
+  body {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  #fun-button {
+    width: 100%;
+  }
+}
